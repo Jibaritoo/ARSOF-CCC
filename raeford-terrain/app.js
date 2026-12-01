@@ -323,7 +323,7 @@ function renderStop() {
   headerFor(s.lat, s.lng, `STOP ${s.id} of ${T.stops.length} · ${s.role}`, s.name);
   const o = s.oakoc;
   const panes = {
-    what: `<p class="lead">${esc(v.what)}</p><p class="note">Looking ${esc(v.label.toLowerCase())} · heading ${v.hdg}° (${mils(v.hdg)} mils). Imagery may be older than what is on the ground. Describe what you actually see.</p>`,
+    what: `<p class="lead">${esc(v.what)}</p><p class="note">${esc(v.label)} · heading ${v.hdg}° (${mils(v.hdg)} mils). Imagery may be older than what is on the ground. Describe what you actually see.</p>`,
     oakoc: `<dl class="oak"><dt>O</dt><dd><small>Observation & fields of fire</small>${esc(o.O)}</dd><dt>A</dt><dd><small>Avenues of approach</small>${esc(o.A)}</dd><dt>K</dt><dd><small>Key terrain</small>${esc(o.K)}</dd><dt>O</dt><dd><small>Obstacles</small>${esc(o.Ob)}</dd><dt>C</dt><dd><small>Cover & concealment</small>${esc(o.C)}</dd></dl>`,
     threat: `<p class="note">Threat: light infantry in the defense.</p>${list(s.threat)}`,
     offense: `<p class="note">Friendly: Stryker infantry company in the attack.</p>${list(s.offense)}`,
