@@ -208,12 +208,32 @@ function headerFor(lat, lng, kicker, name) {
   elev(lat, lng).then(z => { const e = $("#sh-el"); if (e) e.textContent = `${Math.round(z)} m / ${Math.round(z * 3.281)} ft`; }).catch(() => {});
 }
 
-function svFrame(lat, lng, hdg) {
-  const src = `https://maps.google.com/maps?q=&layer=c&cbll=${lat.toFixed(6)},${lng.toFixed(6)}&cbp=11,${Math.round(hdg)},0,0,0&output=svembed`;
-  const ext = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat.toFixed(6)},${lng.toFixed(6)}&heading=${Math.round(hdg)}&pitch=0&fov=90`;
-  return `<div class="sv"><div class="sv-ph">Loading 360° ground view…</div><iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="${esc(src)}" title="Street-level 360 view"></iframe></div>
-  <div class="sv-links"><span>Drag to look around · imagery © Google</span><a href="${esc(ext)}" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>`;
+const coarse = matchMedia("(pointer: coarse)").matches;
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+function svURLs(lat, lng, hdg) {
+  return {
+    src: `https://maps.google.com/maps?q=&layer=c&cbll=${lat.toFixed(6)},${lng.toFixed(6)}&cbp=11,${Math.round(hdg)},0,0,0&output=svembed`,
+    ext: `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat.toFixed(6)},${lng.toFixed(6)}&heading=${Math.round(hdg)}&pitch=0&fov=90`
+  };
 }
+const svIframe = src => `<div class="sv"><div class="sv-ph">Loading 360° ground view…</div><iframe allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="${esc(src)}" title="Street-level 360 view"></iframe></div>`;
+function svFrame(lat, lng, hdg) {
+  const { src, ext } = svURLs(lat, lng, hdg);
+  const dir = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(hdg / 45) % 8];
+  // Phones: Google often refuses the embedded viewer, so lead with the app hand-off.
+  if (coarse && lsGet("svEmbed") !== "1") {
+    return `<a class="sv-go" href="${esc(ext)}" target="_blank" rel="noopener"><b>Open 360° ground view</b><span>Google Maps Street View · facing ${dir} ${Math.round(hdg)}°</span></a>
+    <div class="sv-links"><button class="lnk" id="sv-try" data-src="${esc(src)}">Try it inside this page</button><span>Back-swipe returns here</span></div>`;
+  }
+  return svIframe(src) + `<div class="sv-links"><span>Drag to look around · imagery © Google</span><a href="${esc(ext)}" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>` +
+    (coarse ? `<div class="sv-links"><button class="lnk" id="sv-off">Blank? Use the Google Maps button instead</button></div>` : "");
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("#sv-try, #sv-off"); if (!t) return;
+  if (t.id === "sv-try") { lsSet("svEmbed", "1"); t.closest(".sv-links").previousElementSibling.outerHTML = svIframe(t.dataset.src); t.closest(".sv-links").outerHTML = `<div class="sv-links"><span>Loading… if it stays blank, tap below.</span><button class="lnk" id="sv-off">Use Google Maps instead</button></div>`; }
+  else { lsSet("svEmbed", "0"); cur && (cur.kind === "stop" ? renderStop() : renderPin()); }
+});
 
 function losPane() {
   return `<div class="losctl">

@@ -129,3 +129,6 @@ details.q ol{margin:0;padding:0 14px 10px 32px}
 .obs{margin-top:12px;border:2px solid #000;border-radius:3px;background:#fff8d6;padding:8px 12px 2px}
 .obs h3{font:700 17px var(--cond);margin:0 0 6px}
 .lowz .minor{display:none}
+.sv-go{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:96px;margin:4px 0 6px;padding:14px 16px;border:2px solid #000;border-radius:4px;background:#1c201b;color:#fff;text-decoration:none}
+.sv-go b{font:700 22px var(--cond)}.sv-go span{font:500 15px var(--cond);color:#c9ccbf}
+.lnk{background:none;border:0;padding:6px 0;min-height:36px;color:var(--blue);font:600 14px var(--body);text-decoration:underline;cursor:pointer}
