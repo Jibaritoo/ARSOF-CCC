@@ -8,12 +8,14 @@ The AO is bounded west by Fayetteville Rd (US-401), east by Rockfish Creek and n
 
 - **Map:** USGS Topo (default), USGS Imagery + Topo, high-resolution imagery and OpenTopoMap contours. Optional overlays: USGS 3DEP lidar hillshade and an elevation tint (55–80 m).
 - **MGRS grid:** 1 km lines (100 m when zoomed in), with a crosshair readout of the 10-digit grid and elevation. The whole AO is in **17S PU**.
-- **Stops (5):** each stop has look directions with an embedded **360° Google Street View** aimed on the heading. Tabs:
+- **Stops (7):** each stop has look directions with an embedded **360° Google Street View** aimed on the heading. Tabs:
   - **WHAT:** what you see looking that way
-  - **OAKOC:** observation, avenues, key terrain, obstacles, cover and concealment
+  - **OAKOC** in course order: Obstacles (natural, existing and man-made), Avenues of approach (with corridor size), Key terrain, Observation & fields of fire, Cover & concealment (with building protection)
   - **THREAT:** how the light infantry defender uses this ground
   - **OFFENSE:** how the Stryker company plans for it
-  - **LOS:** a bare-earth line-of-sight profile for the heading, plus a 360° viewshed
+  - **LOS:** line-of-sight profile for the heading, with building footprints at estimated heights and selectable observer height (dismount, Stryker RWS, 2nd/3rd-floor window, roof), plus a 360° viewshed
+- **Friendly view / Threat view:** each stop has likely enemy observer positions (tree line, window, roof). Threat view moves the observer there and points it back at the friendly approach.
+- **References (AO button):** scenario, area OAKOC, avenue of approach widths (ATP 2-01.3 Table 4-2), and building protection vs 5.56 / 7.62 / .50 / 60 mm (FM 3-06.11 ch. 7).
   - **Discussion questions** for each stop
 - **Dropped pin:** tap anywhere on the map for grid, elevation, ground view and line of sight.
 - **Go to grid:** type `17S PU 6213 7239` or just `PU 621 723`.
@@ -30,7 +32,8 @@ The AO is bounded west by Fayetteville Rd (US-401), east by Rockfish Creek and n
 | `style.css` | Styling |
 | `app.js` | Map, grid, Street View, LOS and UI logic |
 | `mgrs.js` | MGRS / UTM conversion (no dependencies) |
-| `data.js` | **All content:** scenario, AO OAKOC, graphics and stops. Edit this to change the walk. |
+| `data.js` | **All content:** scenario, AO OAKOC, references, graphics and stops. Edit this to change the walk. |
+| `buildings.js` | OpenStreetMap building footprints (boxes) used for LOS; heights are estimated in `app.js` |
 
 No build step. Leaflet loads from unpkg.
 
@@ -77,5 +80,5 @@ python -m http.server 8000
 - Base maps: USGS The National Map (public domain), Esri World Imagery, OpenTopoMap (CC-BY-SA, © OpenStreetMap contributors).
 - Elevation: USGS 3DEP, via the AWS Terrain Tiles open dataset (used for LOS, viewshed and readout) and the 3DEP WMS hillshade.
 - Ground view: Google Street View embed. Imagery may be older than what is on the ground.
-- **LOS and viewshed are bare-earth.** Trees and buildings are not modeled, so they show the most you could possibly see. Use them to find folds and dead ground, then confirm on the ground.
+- **LOS and viewshed:** bare-earth ground plus buildings at estimated heights (OSM has almost no real height data for Raeford). Trees are not modeled. Confirm on the ground.
 - The scenario and control measures are a training starting point. Adjust them to your OPORD.

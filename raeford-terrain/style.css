@@ -132,3 +132,21 @@ details.q ol{margin:0;padding:0 14px 10px 32px}
 .sv-go{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:96px;margin:4px 0 6px;padding:14px 16px;border:2px solid #000;border-radius:4px;background:#1c201b;color:#fff;text-decoration:none}
 .sv-go b{font:700 22px var(--cond)}.sv-go span{font:500 15px var(--cond);color:#c9ccbf}
 .lnk{background:none;border:0;padding:6px 0;min-height:36px;color:var(--blue);font:600 14px var(--body);text-decoration:underline;cursor:pointer}
+.lens{display:grid;grid-template-columns:1fr 1fr;border:2px solid #000;border-radius:4px;overflow:hidden;margin-bottom:8px}
+.lens button{height:42px;border:0;background:#fff;font:700 16px var(--cond);cursor:pointer}
+.lens button+button{border-left:2px solid #000}
+.lens button.on[data-l=friendly]{background:var(--blue);color:#fff}.lens button.on[data-l=threat]{background:var(--red);color:#fff}
+.thr-obs{width:22px;height:22px;transform:rotate(45deg);background:#ffd4d0;border:3px solid var(--red);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.aa-lbl.blue{color:#1f56b3}.aa-lbl.red{color:#c8231b}.mc-lbl{font-size:13px}
+.pane h4{font:700 15px var(--cond);margin:10px 0 4px;color:var(--mute)}
+.oak dd h4:first-of-type{margin-top:2px}
+table.ref{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px;background:#fff}
+table.ref th,table.ref td{border:1px solid var(--rule);padding:6px 7px;text-align:left;vertical-align:top}
+table.ref th{font:700 14px var(--cond);background:var(--paper2)}
+table.ref td.num{white-space:nowrap}
+table.prot{min-width:720px}
+.chk.sm{min-height:40px;font-size:14px}
+.pad{padding:0 12px 6px}.pad p{font-size:15px}
+.tabs.ao{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabs.ao button{font-size:13px}
+ol.how li{margin-bottom:8px}

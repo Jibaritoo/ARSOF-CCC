@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header id="bar">
@@ -42,6 +42,8 @@
   <label class="chk"><input type="checkbox" id="o-grid" checked> MGRS grid</label>
   <label class="chk"><input type="checkbox" id="o-gfx" checked> Control measures (suggested)</label>
   <label class="chk"><input type="checkbox" id="o-water" checked> Drainages</label>
+  <label class="chk"><input type="checkbox" id="o-mcoo"> Mobility corridors &amp; avenues of approach</label>
+  <label class="chk"><input type="checkbox" id="o-bld"> Buildings by estimated height</label>
   <h3>Go to grid</h3>
   <form id="goto" class="row">
     <input id="goto-in" inputmode="text" autocomplete="off" placeholder="17S PU 621 723">
@@ -70,8 +72,9 @@
 </section>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="mgrs.js?v=4"></script>
-<script src="data.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="mgrs.js?v=5"></script>
+<script src="buildings.js?v=5"></script>
+<script src="data.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
