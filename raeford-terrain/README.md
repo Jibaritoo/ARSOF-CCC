@@ -20,7 +20,7 @@ The AO is bounded west by Fayetteville Rd (US-401), east by Rockfish Creek and n
 - **Dropped pin:** tap anywhere on the map for grid, elevation, ground view and line of sight.
 - **Go to grid:** type `17S PU 6213 7239` or just `PU 621 723`.
 - **Locate:** shows your position and grid (needs HTTPS, such as GitHub Pages).
-- **Control measures** (suggested): AO boundaries, LD, AXIS 211 (mounted), the dismounted route, PL PALMER, PL RAIL, OBJ RAEFORD and the northern limit.
+- **Control measures** (suggested): AO boundaries, LD, AXIS 211 (mounted), the dismounted route, PL PALMER, PL RAIL, the downtown Raeford outline and the northern limit.
 - **No test answers:** the app does not mark the templated obstacle. Stop 2 frames the open ground between the tree lines as a discussion of where an obstacle belt *could* go.
 - Deep links: `#stop-3` opens stop 3 and `#ao` opens the scenario overview.
 

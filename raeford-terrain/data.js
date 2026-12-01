@@ -516,7 +516,7 @@ window.TW = {
         A: [
           "N Main (platoon corridor), E and W Edinborough Ave (squad corridors).",
           "Prospect Ave just north is where NC-211 turns west toward Fayetteville Rd: the enemy's likely withdrawal and counterattack route.",
-          "From the west, the ground rises to Fayetteville Rd. A counterattack from that side comes slightly downhill into the objective."
+          "From the west, the ground rises to Fayetteville Rd. A counterattack from that side comes slightly downhill into the courthouse block."
         ],
         K: [
           "The courthouse block: highest ground on the axis, center of the road net, symbolic and governmental importance.",
@@ -526,7 +526,7 @@ window.TW = {
         O: [
           "From the courthouse roof (about 14 m) and the upper floors of the new county building you can see over most of downtown and down Main to the railroad.",
           "At ground level, observation stops at the next block.",
-          "To the west, the slightly higher ground along Fayetteville Rd can look back into the objective. Run the threat-lens LOS from there."
+          "To the west, the slightly higher ground along Fayetteville Rd can look back into the courthouse block. Run the threat-lens LOS from there."
         ],
         C: [
           "Historic courthouse: three-story tan brick with load-bearing walls. It stops 5.56 and 7.62 well, but sustained .50 cal will breach it. Its roof will usually stop a 60 mm round, but the third floor is not safe under mortar fire; the ground floor and interior rooms are.",
