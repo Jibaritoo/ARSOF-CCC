@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c201b">
+<title>Raeford Terrain Walk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <div class="brand">
+    <b>RAEFORD TERRAIN WALK</b>
+    <span>OAKOC · Stryker Co (offense) vs light infantry (defense)</span>
+  </div>
+  <div id="readout" title="Grid and elevation at the crosshair">
+    <span id="ro-grid">—</span>
+    <span id="ro-elev">—</span>
+  </div>
+  <nav class="tools">
+    <button id="b-ao" class="tb" title="Scenario and area OAKOC">AO</button>
+    <button id="b-layers" class="tb" title="Map layers and grid search">Layers</button>
+    <button id="b-loc" class="tb" title="Show my location">Locate</button>
+  </nav>
+</header>
+
+<div id="map" aria-label="Map of Raeford, North Carolina"></div>
+<div id="cross" aria-hidden="true"></div>
+
+<div id="layers" class="pop" hidden>
+  <h3>Base map</h3>
+  <div id="base-list" class="opts"></div>
+  <h3>Terrain</h3>
+  <label class="chk"><input type="checkbox" id="o-hill"> Lidar hillshade (USGS 3DEP)</label>
+  <label class="chk"><input type="checkbox" id="o-tint"> Elevation tint (55–80 m)</label>
+  <label class="rng">Terrain opacity <input type="range" id="o-op" min="20" max="90" value="55"></label>
+  <h3>Overlays</h3>
+  <label class="chk"><input type="checkbox" id="o-grid" checked> MGRS grid</label>
+  <label class="chk"><input type="checkbox" id="o-gfx" checked> Control measures (suggested)</label>
+  <label class="chk"><input type="checkbox" id="o-water" checked> Drainages</label>
+  <h3>Go to grid</h3>
+  <form id="goto" class="row">
+    <input id="goto-in" inputmode="text" autocomplete="off" placeholder="17S PU 621 723">
+    <button class="btn">Go</button>
+  </form>
+  <p id="goto-msg" class="small"></p>
+</div>
+
+<nav id="strip" aria-label="Stops"></nav>
+
+<section id="sheet" aria-live="polite" hidden>
+  <div class="grip" id="grip"><i></i></div>
+  <div class="sh-head">
+    <div class="sh-title">
+      <div id="sh-kicker" class="kicker"></div>
+      <h2 id="sh-name"></h2>
+      <div id="sh-meta" class="meta"></div>
+    </div>
+    <div class="sh-nav">
+      <button id="sh-prev" class="ib" aria-label="Previous stop">‹</button>
+      <button id="sh-next" class="ib" aria-label="Next stop">›</button>
+      <button id="sh-close" class="ib" aria-label="Close">×</button>
+    </div>
+  </div>
+  <div id="sh-body"></div>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="mgrs.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
