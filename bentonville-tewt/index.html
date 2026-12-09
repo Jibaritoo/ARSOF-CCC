@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c201b">
+<title>Bentonville TEWT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header id="bar">
+  <div class="brand">
+    <b>BENTONVILLE TEWT</b>
+    <span>19–21 Mar 1865 · warfighting functions · Union vs Confederate</span>
+  </div>
+  <div id="readout" title="Grid and elevation at the crosshair">
+    <span id="ro-grid">—</span>
+    <span id="ro-elev">—</span>
+  </div>
+  <nav class="tools">
+    <button id="b-ao" class="tb" title="Situation, warfighting functions and brief format">Brief</button>
+    <button id="b-layers" class="tb" title="Map layers and grid search">Layers</button>
+    <button id="b-loc" class="tb" title="Show my location">Locate</button>
+  </nav>
+</header>
+
+<div id="map" aria-label="Map of Bentonville Battlefield, Johnston County, North Carolina"></div>
+<div id="cross" aria-hidden="true"></div>
+
+<div id="phasebox">
+  <nav id="phases" aria-label="Battle phase"></nav>
+  <p id="phase-cap"></p>
+</div>
+<p id="loc-msg" class="toast" hidden></p>
+
+<div id="layers" class="pop" hidden>
+  <h3>Base map</h3>
+  <div id="base-list" class="opts"></div>
+  <h3>Terrain</h3>
+  <label class="chk"><input type="checkbox" id="o-hill"> Lidar hillshade (USGS 3DEP)</label>
+  <label class="chk"><input type="checkbox" id="o-tint"> Elevation tint (30–58 m)</label>
+  <label class="rng">Terrain opacity <input type="range" id="o-op" min="20" max="90" value="55"></label>
+  <h3>Overlays</h3>
+  <label class="chk"><input type="checkbox" id="o-phase" checked> Battle graphics (units, lines, attacks)</label>
+  <label class="chk"><input type="checkbox" id="o-places" checked> Place names and Mill Creek bridge</label>
+  <label class="chk"><input type="checkbox" id="o-route"> Stand route</label>
+  <label class="chk"><input type="checkbox" id="o-grid" checked> MGRS grid</label>
+  <h3>Go to grid</h3>
+  <form id="goto" class="row">
+    <input id="goto-in" inputmode="text" autocomplete="off" placeholder="17S QV 454 113">
+    <button class="btn">Go</button>
+  </form>
+  <p id="goto-msg" class="small"></p>
+</div>
+
+<nav id="strip" aria-label="Stands"></nav>
+
+<section id="sheet" aria-live="polite" hidden>
+  <div class="grip" id="grip"><i></i></div>
+  <div class="sh-head">
+    <div class="sh-title">
+      <div id="sh-kicker" class="kicker"></div>
+      <h2 id="sh-name"></h2>
+      <div id="sh-meta" class="meta"></div>
+    </div>
+    <div class="sh-nav">
+      <button id="sh-prev" class="ib" aria-label="Previous stand">‹</button>
+      <button id="sh-next" class="ib" aria-label="Next stand">›</button>
+      <button id="sh-close" class="ib" aria-label="Close">×</button>
+    </div>
+  </div>
+  <div id="sh-body"></div>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="mgrs.js?v=1"></script>
+<script src="data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
