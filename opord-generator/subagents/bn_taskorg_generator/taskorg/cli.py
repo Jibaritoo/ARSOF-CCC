@@ -15,6 +15,9 @@ from typing import List, Optional
 import click
 
 from opord.agents.blue_plan import addressed_companies
+from opord.agents.threat_sketch import build_threat_plan
+from opord.graphics.coa_plan import THREAT_STUDENT_ITEMS
+from opord.graphics.coa_sketch import render_coa_sketch
 from opord.orchestrator import generate_company_opord
 
 # Windows consoles (cmd.exe, plain PowerShell 5.1) default to a legacy
@@ -36,6 +39,7 @@ from .doctrine.unit_templates import DEFAULT_COMPANY_TYPE, UnknownCompanyTypeErr
 from .generation.personalize import UnknownCompanyError, generate_company_task_org_for
 from .generation.pptx_generator import generate_pptx
 from .generation.text_generator import render_task_org_markdown
+from .ingestion.execution_matrix import load_enemy_phases
 from .ingestion.extractor import extract_bn_order
 from .ingestion.loader import (
     SUPPORTED_SUFFIXES,
@@ -341,6 +345,13 @@ def start(uploads_dir, outdir):
         (outdir_path / name).write_text(text, encoding="utf-8")
         written.append(name)
 
+    sketch_name = "threat_coa_sketch.pptx"
+    plan = build_threat_plan(pages, load_enemy_phases(str(order_file)))
+    problems = plan.check() if plan else ["The order has no enemy course of action this tool can read."]
+    if not problems:
+        render_coa_sketch(plan, str(outdir_path / sketch_name))
+        written.append(sketch_name)
+
     task_org_files = ("company_taskorg.md", "company_taskorg.pptx")
     if task_org:
         (outdir_path / task_org_files[0]).write_text(
@@ -357,6 +368,18 @@ def start(uploads_dir, outdir):
     click.echo(f"\nDone. Files written to {outdir_path.resolve()}")
     for name in written:
         click.echo(f"  {name}")
+
+    if problems:
+        click.echo("\nNo threat COA sketch was drawn:")
+        for p in problems:
+            click.echo(f"  {p}")
+        if (outdir_path / sketch_name).exists():
+            click.echo(f"  {sketch_name} in the output folder came from an earlier run.")
+    else:
+        click.echo("\nThe threat COA sketch is a starting draft, so it still counts as a graphic to make.")
+        for n in plan.notes:
+            click.echo(f"  Check: {n}")
+        click.echo(f"  Still to add: {'; '.join(THREAT_STUDENT_ITEMS)}")
 
     report = result.rubric
     total = len(report.present) + len(report.pending) + len(report.missing)

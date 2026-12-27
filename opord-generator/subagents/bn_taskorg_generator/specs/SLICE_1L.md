@@ -71,6 +71,8 @@ training material and must not be committed.
   still refused with the Annex A explanation.
 - PDF pages stay separate, so citations name the real page.
 - The rubric summary is presence only, never a score.
+- The threat COA sketch (Slice 8) is written when the order supports one,
+  with what is still missing. When it does not, the reason is stated.
 
 ## Test Targets
 - With one `.txt` order in the upload folder, the flow selects it
