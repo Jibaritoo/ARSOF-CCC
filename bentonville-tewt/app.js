@@ -232,8 +232,8 @@ function photoStrip(s) {
   const ph = s.photos || [], mk = s.markers || [];
   if (!ph.length && !mk.length) return "";
   return `<div class="photos">` +
-    (ph.length ? `<div class="ph-row">${ph.map(p => `<a class="ph" href="${esc(cPage(p.file))}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(cFile(p.file, 480))}" alt="${esc(p.cap)}" onerror="this.closest('.ph').remove()"><span>${esc(p.cap)}</span></a>`).join("")}</div>
-      <p class="small">Public photos from Wikimedia Commons. Tap a photo for its author and license.</p>` : "") +
+    (ph.length ? `<div class="ph-row">${ph.map(p => `<a class="ph" href="${esc(p.url ? p.page : cPage(p.file))}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(p.url || cFile(p.file, 480))}" alt="${esc(p.cap)}" onerror="this.closest('.ph').remove()"><span>${esc(p.cap)}</span></a>`).join("")}</div>
+      <p class="small">Photos, period drawings and maps. Tap one to open its source.</p>` : "") +
     (mk.length ? `<div class="mk"><b>Marker photos and text on site</b>${mk.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div>` : "") +
   `</div>`;
 }

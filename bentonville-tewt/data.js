@@ -256,7 +256,7 @@ window.TW = {
       csaNotes: ["Hoke's division fixes the Union column on the road from prepared works.", "The Army of Tennessee waits north of the field to strike the column's left flank.", "Hardee's late arrival delays the attack until about 1445."],
       dp: "You are Slocum at noon. Lead elements report entrenched infantry and prisoners say Johnston's whole army is here. Attack, defend, or fall back? What do you send Sherman?",
       questions: ["What size unit can fight across this field abreast?", "Where would you have put Carlin's security on the left?", "What does the enemy see of the Union column from the wood line?"],
-      photos: [{ file: "BENTONVILLE BATTLEGROUND STATE HISTORIC SITE.jpg", cap: "Preserved earthworks on the battlefield (1971)" }],
+      photos: [{ file: "BENTONVILLE BATTLEGROUND STATE HISTORIC SITE.jpg", cap: "Preserved earthworks on the battlefield (1971)" }, { file: "Battle of Bentonville, left of action LCCN2004661157.jpg", cap: "Period drawing, left of the action (Library of Congress)" }, { file: "Battle of Bentonville map.png", cap: "War Department atlas map, 1895. Shows 19 March positions." }],
       markers: [["Fighting at the Cole Plantation", "https://www.hmdb.org/m.asp?m=222904"], ["Confederate Line Crossing the Goldsboro Road", "https://www.hmdb.org/m.asp?m=222908"], ["NC Junior Reserve Line", "https://www.hmdb.org/m.asp?m=222920"]]
     },
     {
@@ -312,7 +312,7 @@ window.TW = {
       csaNotes: ["Repeated assaults out of the woods across open ground.", "By dark the attack has spent itself; casualties are heavy and units are mixed.", "The tactical draw ends Johnston's chance to defeat the Left Wing alone."],
       dp: "You are Morgan. Confederates are now behind you. Hold the works, or break out west to the XX Corps?",
       questions: ["Where is the key terrain on the Morris farm?", "Why did the assaults keep going after the first ones failed?", "What would you do differently with the Confederate artillery?"],
-      photos: [{ file: "Battle of Bentonville, engagement on the right LCCN2004661158.jpg", cap: "\"Engagement on the right,\" period sketch (Library of Congress)" }],
+      photos: [{ file: "Battle of Bentonville, engagement on the right LCCN2004661158.jpg", cap: "\"Engagement on the right,\" period sketch (Library of Congress)" }, { url: "https://files.nc.gov/historic-sites/styles/inline_large/public/images/2024-01/US%20Army%20at%20Bentonville%20March%2019PnG_0.png?VersionId=sgH1rV6minGo3oVpDhWe1efWM_YiZNO6&itok=ccrGiD0M", page: "https://historicsites.nc.gov/all-sites/bentonville-battlefield/history", cap: "Union defenses on the Morris farm, 19 March. William Waud, Harper's Weekly, 15 April 1865 (via NC Historic Sites)" }],
       markers: [["Union Artillery at the Morris Farm", "https://www.hmdb.org/m.asp?m=222911"], ["Confederate High Tide", "https://www.hmdb.org/m.asp?m=222903"], ["The Confederate Assault on the Morris Farm", "https://www.hmdb.org/m.asp?m=286230"]]
     },
     {
@@ -337,7 +337,7 @@ window.TW = {
       csaNotes: ["Cavalry delays the Right Wing at Flowers' crossroads.", "Hoke pulls back north of the road and faces east; the line becomes a bridgehead around Bentonville."],
       dp: "You are Sherman on the evening of 20 March. Johnston is pinned against a creek with one bridge. Destroy him, or press on to Goldsboro?",
       questions: ["Where is Johnston's weak point now?", "What does the Right Wing's arrival change for each side's sustainment?", "If you were Johnston, would you have stayed?"],
-      photos: [],
+      photos: [{ file: "Battle of Bentonville map.png", cap: "War Department atlas map, 1895. Shows 19 March positions." }, { file: "Battle of Bentonville, March 19, 1865. LOC 99447460-1.jpg", cap: "Manuscript map of 19 March (Library of Congress)" }],
       markers: [["Sherman's Right Wing Arrives at Bentonville", "https://www.hmdb.org/m.asp?m=222927"]]
     },
     {
@@ -362,7 +362,7 @@ window.TW = {
       csaNotes: ["Hardee leads a counterattack with cavalry and whatever infantry he can gather.", "That night the army withdraws over Mill Creek toward Smithfield and burns the bridge."],
       dp: "You are Mower near the bridge with one division and no word from your corps commander. Push for the bridge or consolidate?",
       questions: ["What would have happened to Johnston's army if the bridge fell?", "How do you protect a single crossing site with no reserve?", "What does this stand teach about the cost of being right too early?"],
-      photos: [],
+      photos: [{ url: "https://files.nc.gov/historic-sites/styles/inline_large/public/images/2024-01/Bentonville_0.jpg?VersionId=lst26xBt_eBadbWnuPLk2HjW.bnnxUyq&itok=XV1-oOC4", page: "https://historicsites.nc.gov/all-sites/bentonville-battlefield/history", cap: "Mower's attack on the Confederate left, 21 March. Frank Leslie's Illustrated Newspaper (via NC Historic Sites)" }, { file: "Battle of Bentonville map.png", cap: "War Department atlas map, 1895. Shows 19 March positions." }],
       markers: [["Mower's Charge Reaches Johnston's Headquarters", "https://www.hmdb.org/m.asp?m=222957"], ["Hardee's Counterattack", "https://www.hmdb.org/m.asp?m=222953"], ["Village of Bentonville", "https://www.hmdb.org/m.asp?m=222958"], ["Mill Creek", "https://www.hmdb.org/m.asp?m=34668"]]
     }
   ]
