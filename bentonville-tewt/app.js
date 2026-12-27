@@ -218,30 +218,6 @@ function headerFor(lat, lng, kicker, name) {
   elev(lat, lng).then(z => { const e = $("#sh-el"); if (e) e.textContent = `${Math.round(z)} m / ${Math.round(z * 3.281)} ft`; }).catch(() => { const e = $("#sh-el"); if (e) e.textContent = "elev n/a"; });
 }
 
-/* ---------- street view ---------- */
-const coarse = matchMedia("(pointer: coarse)").matches;
-function svURLs(lat, lng, hdg) {
-  return {
-    src: `https://maps.google.com/maps?q=&layer=c&cbll=${lat.toFixed(6)},${lng.toFixed(6)}&cbp=11,${Math.round(hdg)},0,0,0&output=svembed`,
-    ext: `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat.toFixed(6)},${lng.toFixed(6)}&heading=${Math.round(hdg)}&pitch=0&fov=90`
-  };
-}
-const svIframe = src => `<div class="sv"><div class="sv-ph">Loading 360° ground view…</div><iframe allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="${esc(src)}" title="Street-level 360 view"></iframe></div>`;
-function svFrame(lat, lng, hdg) {
-  const { src, ext } = svURLs(lat, lng, hdg);
-  if (coarse && lsGet("svEmbed") !== "1") {
-    return `<a class="sv-go" href="${esc(ext)}" target="_blank" rel="noopener"><b>Open 360° ground view</b><span>Google Maps Street View from the road · facing ${compass(hdg)} ${Math.round(hdg)}°</span></a>
-    <div class="sv-links"><button class="lnk" id="sv-try" data-src="${esc(src)}">Try it inside this page</button><span>Back-swipe returns here</span></div>`;
-  }
-  return svIframe(src) + `<div class="sv-links"><span>From the public road · drag to look around · © Google</span><a href="${esc(ext)}" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>` +
-    (coarse ? `<div class="sv-links"><button class="lnk" id="sv-off">Blank? Use the Google Maps button instead</button></div>` : "");
-}
-document.addEventListener("click", e => {
-  const t = e.target.closest("#sv-try, #sv-off"); if (!t) return;
-  if (t.id === "sv-try") { lsSet("svEmbed", "1"); t.closest(".sv-links").previousElementSibling.outerHTML = svIframe(t.dataset.src); t.closest(".sv-links").outerHTML = `<div class="sv-links"><span>Loading… if it stays blank, tap below.</span><button class="lnk" id="sv-off">Use Google Maps instead</button></div>`; }
-  else { lsSet("svEmbed", "0"); rerender(); }
-});
-
 /* ---------- photos ---------- */
 const cFile = (f, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/ /g, "_"))}${w ? "?width=" + w : ""}`;
 const cPage = f => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, "_"))}`;
@@ -369,9 +345,9 @@ function renderStop() {
   if (cur.fromView) { cur.hdg = v.hdg; cur.eye = v.eye || 1.8; }
   cur.obs = { lat: v.obs ? v.obs[0] : s.lat, lng: v.obs ? v.obs[1] : s.lng, hdg: cur.hdg };
   cur.obsMoved = !!v.obs;
-  cur.sv = v.sv || v.obs || [s.lat, s.lng];
+ 
   headerFor(s.lat, s.lng, `STAND ${s.id} of ${T.stops.length} · ${s.role}`, s.name);
-  const obsNote = v.obs ? `Observer at ${esc(M.toMGRS(v.obs[0], v.obs[1], 4).text)}, looking ${compass(v.hdg)} ${v.hdg}° (${mils(v.hdg)} mils). The 360° view is from the nearest road, facing the same way.` : `${esc(v.label)} · heading ${v.hdg}° (${mils(v.hdg)} mils).`;
+  const obsNote = v.obs ? `Observer at ${esc(M.toMGRS(v.obs[0], v.obs[1], 4).text)}, looking ${compass(v.hdg)} ${v.hdg}° (${mils(v.hdg)} mils).` : `${esc(v.label)} · heading ${v.hdg}° (${mils(v.hdg)} mils).`;
   const panes = {
     what: `<p class="lead">${esc(v.what)}</p><p class="note">${obsNote} Imagery may be older than what is on the ground.</p>` + photoStrip(s),
     wff: wffPane(s),
@@ -382,7 +358,6 @@ function renderStop() {
   $("#sh-body").innerHTML =
     `<div class="lens" role="tablist" aria-label="Point of view"><button data-l="union" class="${!csa ? "on" : ""}">Union view</button><button data-l="csa" class="${csa ? "on" : ""}">Confederate view</button></div>` +
     `<div class="views">${views.map((w, k) => `<button data-v="${k}" class="${k === cur.view ? "on" : ""}">${esc(w.label)}<small>${w.hdg}° · ${mils(w.hdg)} mils</small></button>`).join("")}</div>` +
-    svFrame(cur.sv[0], cur.sv[1], cur.hdg) +
     `<div class="tabs">${[["what", csa ? "CSA SEES" : "WHAT"], ["wff", "WfF"], ["union", "UNION"], ["csa", "CONFED"], ["los", "LOS"]].map(([k, t]) => `<button data-t="${k}" class="${k === cur.tab ? "on" : ""}">${t}</button>`).join("")}</div>` +
     `<div class="pane">${panes[cur.tab]}</div>` +
     `<div class="dp"><h3>Decision point</h3><p>${esc(s.dp)}</p></div>` +
@@ -420,14 +395,13 @@ function openStop(i) {
 
 /* ---------- dropped pin ---------- */
 function renderPin() {
-  cur.obs = { lat: cur.lat, lng: cur.lng, hdg: cur.hdg }; cur.sv = [cur.lat, cur.lng]; cur.obsMoved = false; cur.lens = "union";
+  cur.obs = { lat: cur.lat, lng: cur.lng, hdg: cur.hdg }; cur.obsMoved = false; cur.lens = "union";
   headerFor(cur.lat, cur.lng, "DROPPED PIN", "Ground check");
   const toB = Math.round(bearing([cur.lat, cur.lng], REF));
   $("#sh-body").innerHTML =
     `<div class="views">${[0, 90, 180, 270].map(h => `<button data-h="${h}" class="${Math.round(cur.hdg) === h ? "on" : ""}">${["North", "East", "South", "West"][h / 90]}<small>${h}°</small></button>`).join("")}<button data-h="${toB}">Toward Mill Creek bridge<small>${toB}°</small></button></div>` +
-    svFrame(cur.lat, cur.lng, cur.hdg) +
     `<div class="tabs" style="grid-template-columns:1fr 1fr"><button data-t="los" class="${cur.tab === "los" ? "on" : ""}">LOS PROFILE</button><button data-t="what" class="${cur.tab !== "los" ? "on" : ""}">NOTES</button></div>` +
-    `<div class="pane">${cur.tab === "los" ? losPane() : `<p>Use this pin to check any point: grid, elevation, ground view and line of sight. Drag the pin to move it.</p><p class="note">No 360° imagery? Street View only covers public roads, not the trails or the fields. Move the pin onto the nearest road.</p>`}</div>`;
+    `<div class="pane">${cur.tab === "los" ? losPane() : `<p>Use this pin to check any point: grid, elevation and line of sight. Drag the pin to move it.</p>`}</div>`;
   $("#sh-body .views").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cur.hdg = +b.dataset.h; renderPin(); });
   bindTabs();
   if (cur.tab === "los") { bindLOS(); requestAnimationFrame(() => runLOS()); } else runLOS(false);
@@ -463,12 +437,12 @@ function openAO(tab) {
       <h4>Discussion questions</h4>${list(w.qs)}<h4>ARSOF today</h4>${list(w.sof)}</div>`).join(""),
     brief: `<p>Each student briefs their function at its lead stand and supports at the others. 5 to 7 minutes.</p><ol class="how">${T.brief.map(([h, t]) => `<li><b>${esc(h)}.</b> ${esc(t)}</li>`).join("")}</ol><h4>Assignment matrix</h4>${matrix}`,
     help: `<ol class="how">
-      <li>Tap a numbered stand, or use the strip at the bottom. Each stand has look directions with a 360° ground view from the public road, plus public photos and links to the marker photos on site.</li>
+      <li>Tap a numbered stand, or use the strip at the bottom. Each stand has look directions with public photos and links to the marker photos on site.</li>
       <li><b>Union view / Confederate view.</b> Union looks from the stand or a Union position. Confederate moves the observer to a Confederate position and points it at the Union side.</li>
       <li><b>WfF.</b> Pick your assigned function once. Every stand then shows your talking points, and the overview shows your full brief.</li>
       <li><b>Phase buttons</b> (top left) show the units, lines and attacks for each phase. Opening a stand jumps to its phase.</li>
       <li><b>LOS.</b> Pick observer height (soldier, mounted officer, second floor, tree). The ground model has no trees, so it shows the best case.</li>
-      <li>Tap anywhere on the map to drop a pin and check grid, elevation, ground view and LOS there.</li>
+      <li>Tap anywhere on the map to drop a pin and check grid, elevation and LOS there.</li>
       <li>Layers: imagery, lidar hillshade, elevation tint, MGRS grid, battle graphics, and go to a grid.</li>
       <li>Share a function directly: add <code>#wff-c2</code>, <code>#wff-mm</code>, <code>#wff-intel</code>, <code>#wff-fires</code>, <code>#wff-sust</code> or <code>#wff-prot</code> to the link.</li></ol>`
   };

@@ -4,8 +4,7 @@
   Edit this file to change the walk.
   - lat/lng: decimal degrees (WGS84). The app shows MGRS automatically (17S QV).
   - union[] / confederate[]: look directions for each lens. A view with `obs`
-    moves the observer (and the LOS tool) to that point; `sv` is the road point
-    used for the 360° Street View. `eye` is observer height in meters.
+    moves the observer (and the LOS tool) to that point. `eye` is observer height in meters.
   - wff: talking points by warfighting function (c2, mm, intel, fires, sust, prot).
   - photos: Wikimedia Commons file names (shown through Special:FilePath).
   - markers: historical-marker pages (HMDB) with on-site photos and full text.
@@ -241,8 +240,8 @@ window.TW = {
         { label: "Southwest, the Union approach", hdg: 230, what: "The Left Wing came up this road from the Harper farm. This is the view a brigade commander had of his own rear: one road, a column of wagons, and woods on both sides." }
       ],
       confederate: [
-        { label: "Hoke's line, looking down the road", obs: [35.31476, -78.29958], eye: 1.8, hdg: 240, sv: [35.31476, -78.29958], what: "Hoke's division across the Goldsborough Road, looking west into the Cole field. The Union column had to come straight at these works on the only road." },
-        { label: "Army of Tennessee, in the pines", obs: [35.3195, -78.3050], eye: 1.8, hdg: 165, sv: [35.31492, -78.30018], what: "A Confederate position in the woods north of the field, looking south at the open ground and the road. The 360° view is from the road, facing the same way. This is the flank Carlin left lightly covered." }
+        { label: "Hoke's line, looking down the road", obs: [35.31476, -78.29958], eye: 1.8, hdg: 240, what: "Hoke's division across the Goldsborough Road, looking west into the Cole field. The Union column had to come straight at these works on the only road." },
+        { label: "Army of Tennessee, in the pines", obs: [35.3195, -78.3050], eye: 1.8, hdg: 165, what: "A Confederate position in the woods north of the field, looking south at the open ground and the road. This is the flank Carlin left lightly covered." }
       ],
       wff: {
         c2: ["Slocum's first read was cavalry. Brief how that estimate drove Carlin's hasty attacks.", "Four senior Confederate commanders and no one clearly running the main effort. Ask the group who was in charge of the attack."],
@@ -268,7 +267,7 @@ window.TW = {
         { label: "Southwest, the Union rear", hdg: 230, what: "The road back toward Averasboro: the trains, the XX Corps column, and the way out if the line broke." }
       ],
       confederate: [
-        { label: "Confederate high tide, looking at the Union rear", obs: [35.3088, -78.3089], eye: 1.8, hdg: 225, sv: [35.3084, -78.3094], what: "The farthest Confederate advance on 19 March, about 1.3 km northeast of the house, looking back toward the Union rear. Check the LOS: they could not see the hospital or the trains through the woods." }
+        { label: "Confederate high tide, looking at the Union rear", obs: [35.3088, -78.3089], eye: 1.8, hdg: 225, what: "The farthest Confederate advance on 19 March, about 1.3 km northeast of the house, looking back toward the Union rear. Check the LOS: they could not see the hospital or the trains through the woods." }
       ],
       wff: {
         sust: ["Brief the casualty chain: aid stations at the line, ambulances, this field hospital, then onward with the trains toward Goldsboro.", "About 500 Union wounded were treated here; 45 Confederate wounded were treated after the battle. Discuss medical load and triage."],
@@ -294,11 +293,11 @@ window.TW = {
       id: 3, name: "Morris Farm", role: "19 Mar · Confederate high tide", phase: 2,
       lat: 35.3084, lng: -78.3094,
       union: [
-        { label: "Union gun line, looking at the attack", obs: [35.3080, -78.3135], eye: 1.8, hdg: 55, sv: [35.3084, -78.3094], what: "About 400 yards west of the tour stop, Union batteries stood on both sides of a ravine north of the road, with more guns south of it. From here they fired canister and case shot into the Confederate assaults coming out of the woods to the northeast." },
+        { label: "Union gun line, looking at the attack", obs: [35.3080, -78.3135], eye: 1.8, hdg: 55, what: "About 400 yards west of the tour stop, Union batteries stood on both sides of a ravine north of the road, with more guns south of it. From here they fired canister and case shot into the Confederate assaults coming out of the woods to the northeast." },
         { label: "Northeast, the direction of the assaults", hdg: 50, what: "The Confederate attacks came from the woods northeast of you, toward the XX Corps on the Morris farm. Look at how much open ground an attacker had to cross once out of the trees." }
       ],
       confederate: [
-        { label: "High tide, looking at the guns", obs: [35.3088, -78.3089], eye: 1.8, hdg: 245, sv: [35.3084, -78.3094], what: "The farthest point of the Confederate advance on 19 March, looking west-southwest at the Union guns and the XX Corps line. This is what a regimental commander saw at the moment the attack stalled." }
+        { label: "High tide, looking at the guns", obs: [35.3088, -78.3089], eye: 1.8, hdg: 245, what: "The farthest point of the Confederate advance on 19 March, looking west-southwest at the Union guns and the XX Corps line. This is what a regimental commander saw at the moment the attack stalled." }
       ],
       wff: {
         mm: ["The attack went in hours later than planned. What did those hours cost Johnston?", "Morgan's troops fought facing both ways, crossing their works to meet attacks from front and rear."],
@@ -323,7 +322,7 @@ window.TW = {
         { label: "East, toward Flowers' farm", hdg: 90, what: "The direction the Right Wing came from. Confederate cavalry under Law fought a running battle along this road to buy time for Hoke to dig in, and made a stand at Flowers' crossroads." }
       ],
       confederate: [
-        { label: "Hoke's line, facing east", obs: [35.3190, -78.2950], eye: 1.8, hdg: 95, sv: [35.31755, -78.28682], what: "A Confederate position in Hoke's new line, looking east toward the arriving XV Corps. The 360° view is from the road, facing the same way." }
+        { label: "Hoke's line, facing east", obs: [35.3190, -78.2950], eye: 1.8, hdg: 95, what: "A Confederate position in Hoke's new line, looking east toward the arriving XV Corps." }
       ],
       wff: {
         mm: ["Sherman now had about 60,000 against about 21,000. Why didn't Johnston leave?", "The Right Wing's march: route, road condition and time to close."],
@@ -348,7 +347,7 @@ window.TW = {
         { label: "East, Mower's approach", hdg: 100, what: "Mower's division came out of the swamp to the east, through ground the defenders thought too wet to cross." }
       ],
       confederate: [
-        { label: "Mill Creek bridge, looking toward the village", obs: [35.35055, -78.30348], eye: 1.8, hdg: 117, sv: [35.35055, -78.30348], what: "The bridge site on today's Devils Racetrack Rd, looking back toward the village. Hardee gathered the 8th Texas Cavalry and other units here and counterattacked toward Mower." }
+        { label: "Mill Creek bridge, looking toward the village", obs: [35.35055, -78.30348], eye: 1.8, hdg: 117, what: "The bridge site on today's Devils Racetrack Rd, looking back toward the village. Hardee gathered the 8th Texas Cavalry and other units here and counterattacked toward Mower." }
       ],
       wff: {
         c2: ["Sherman recalled Mower rather than reinforcing him, and later wrote that he should have followed up. Debate it."],

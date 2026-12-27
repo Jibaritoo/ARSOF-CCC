@@ -9,7 +9,6 @@ A mobile-first interactive map for a TEWT at Bentonville Battlefield State Histo
 - **Battle phases (top left):** 19 Mar AM (contact), 19 Mar 1445 (assault), 20 Mar (Right Wing arrives), 21 Mar (Mower and withdrawal). Each shows unit symbols with echelon, front lines and attack arrows in Union blue and Confederate red. Opening a stand jumps to its phase.
 - **Stands (5):** Cole Plantation, Harper House, Morris Farm, Goldsborough Road, Mower's Charge & Mill Creek Bridge. Each stand has:
   - **Union view / Confederate view.** Union looks from the stand or a Union position; Confederate moves the observer to a Confederate position and points it at the Union side.
-  - **360° Google Street View** from the public road (Harper House Rd, Bentonville Rd, Devils Racetrack Rd), aimed on the heading.
   - **Public photos** from Wikimedia Commons where they exist, plus links to the historical-marker pages (HMDB) with on-site photos and full marker text.
   - Tabs: **WHAT** (what you see), **WfF** (talking points by function; each student picks theirs once), **UNION**, **CONFED**, **LOS** (line-of-sight profile and 360° viewshed).
   - A **decision point** and discussion questions.
@@ -23,7 +22,7 @@ A mobile-first interactive map for a TEWT at Bentonville Battlefield State Histo
 |---|---|
 | `index.html` | Page shell |
 | `style.css` | Styling (Raeford styles plus Bentonville additions) |
-| `app.js` | Map, grid, phases, Street View, photos, LOS and UI logic |
+| `app.js` | Map, grid, phases, photos, LOS and UI logic |
 | `mgrs.js` | MGRS / UTM conversion (same as Raeford) |
 | `data.js` | **All content:** situation, timeline, warfighting functions, phases (unit positions) and stands. Edit this to change the TEWT. |
 
@@ -31,6 +30,6 @@ A mobile-first interactive map for a TEWT at Bentonville Battlefield State Histo
 
 - Stand locations come from the Bentonville Battlefield driving-tour markers (HMDB coordinates).
 - **Unit positions are approximate**, drawn after the NC Historic Sites driving-tour maps. They are for orientation and discussion. Adjust them in `data.js` → `phases`.
-- Street View only covers public roads, not the trails or the fields. Each stand is on or next to a road.
+- There is no ground-level 360° view: Street View did not serve the stands on the battlefield. The plan is to add our own photos and 360° shots from a site visit.
 - Photos load from Wikimedia Commons (each links to its author and license). If a photo is removed there, it disappears from the app instead of showing a broken image.
 - **LOS** uses bare-earth USGS 3DEP. Trees are not modeled, and most of this ground was pine forest in 1865. Treat it as the best case for observation.
