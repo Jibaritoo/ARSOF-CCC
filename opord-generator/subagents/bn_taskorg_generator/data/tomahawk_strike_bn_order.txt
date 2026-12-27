@@ -1,0 +1,40 @@
+OPERATION ORDER TOMAHAWK STRIKE (REAL ORDER, UNCLASSIFIED / FOR TRAINING ONLY)
+4-23 IN (S) BATTALION
+
+NOTE: Task Organization below is transcribed by a human from the graphical org chart in
+Exhibit 1 (Task Organization Chart) to Annex A of the real Tomahawk Strike OPORD, since
+the extractor cannot yet reconstruct hierarchy from chart coordinates (see specs/SLICE_1A.md and
+"Graphics -- three distinct capabilities"). This is not machine-read from the source.
+
+RULING (SME, 2026-09-06): "CA Team 251: ATT to A/4-23" below is CORRECT and stands.
+On the Exhibit 1 chart, CA 251's text sits in the leftmost x-column alongside HHC/4-23's
+organic elements (MRTRS, SCOUTS, SNIPERS, MED), which a naive x-coordinate clustering of
+the chart would read as "attached to HHC." That reading is wrong. Anyone building the
+coordinate-based chart reader must treat this as a known counter-example: column position
+alone does not determine attribution, and where geometry is ambiguous the reader must flag
+for human confirmation rather than assert a parent.
+
+1. TASK ORGANIZATION
+
+Organic: A/4-23, B/4-23, C/4-23, HHC/4-23
+
+Attached:
+- NCSF PLT 1/1/A: OPCON to A/4-23, standing relationship (Mounted)
+- 12 EN Squad 1/A: ATT to A/4-23, standing relationship
+- PSYOP Team 1A20: ATT to A/4-23, standing relationship (6x PAX)
+- CA Team 251: ATT to A/4-23, standing relationship
+- NCSF PLT 2/1/A: OPCON to B/4-23, standing relationship (Mounted)
+- 12 EN Squad 2/A: ATT to B/4-23, standing relationship
+- PSYOP Team 2A10: ATT to B/4-23, standing relationship (6x PAX)
+- NCSF PLT 3/1/A: OPCON to C/4-23, standing relationship (Mounted)
+- 12 EN Squad 3/A: ATT to C/4-23, standing relationship
+- PSYOP Team 3A10: ATT to C/4-23, standing relationship (6x PAX)
+
+Direct Support:
+- A/3-19 FA (M119 105mm Howitzer): DS to 4-23, for duration of operation
+
+General Support:
+- FWD SPT FSC: GS to 4-23, standing relationship
+
+3. EXECUTION
+Control measures: PL PERSHING, PL GRANT, OBJ BEARS, OBJ COLTS, OBJ RAMS, CP 1, Axis of Advance DUKES.

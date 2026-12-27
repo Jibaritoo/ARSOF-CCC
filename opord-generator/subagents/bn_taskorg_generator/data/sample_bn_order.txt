@@ -1,0 +1,26 @@
+OPERATION ORDER 26-01 (FICTIONAL TRAINING EXAMPLE)
+1-23 INFANTRY BATTALION
+
+1. TASK ORGANIZATION
+
+Organic: A/1-23 IN, B/1-23 IN, C/1-23 IN, HHC/1-23 IN
+
+Attached:
+- 1st Platoon, D/1-23 AR: OPCON to A/1-23 IN, NLT 220600ZAUG26
+- Engineer Squad, 12th EN: TACON to B/1-23 IN, NLT 220600ZAUG26 (MICLIC)
+
+Detached:
+- 3rd Platoon, B/1-23 IN: DET from B/1-23 IN, OPCON to TF Thunder, effective 220600ZAUG26
+
+Direct Support:
+- Battery A, 1-14 FA: DS to C/1-23 IN, for duration of operation
+- Forward Support Team 2: DS to A/1-23 IN, for duration of operation
+
+General Support:
+- Scout Platoon, HHC/1-23 IN: HAB to A/1-23 IN, standing relationship
+
+2. SITUATION
+(fictional training scenario narrative would go here)
+
+3. EXECUTION
+Control measures: PL AMBER, PL BLUE, OBJ RAVEN, CP 12, Axis of Advance BLACK.
