@@ -437,6 +437,7 @@ function openAO(tab) {
     <p class="small">${T.stops.map(s => `${s.id} ${esc(s.name)}`).join(" · ")}</p>`;
   const panes = {
     scn: `<p class="lead">${esc(sc.situation)}</p><h4 class="u">Union</h4><p>${esc(sc.union)}</p><h4 class="c">Confederate</h4><p>${esc(sc.confederate)}</p><h4>Johnston's concept</h4><p>${esc(sc.concept)}</p>
+      <h4>Watch</h4><div class="mk"><a href="https://www.battlefields.org/learn/maps/battle-bentonville-animated-map" target="_blank" rel="noopener">American Battlefield Trust animated map ↗</a><a href="https://historicsites.nc.gov/all-sites/bentonville-battlefield/digital-resources" target="_blank" rel="noopener">NC Historic Sites Bentonville videos ↗</a></div>
       <h4>Period maps</h4><div class="ph-row">${sc.maps.map(p => `<a class="ph wide" href="${esc(cPage(p.file))}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(cFile(p.file, 800))}" alt="${esc(p.cap)}" onerror="this.closest('.ph').remove()"><span>${esc(p.cap)}</span></a>`).join("")}</div>
       <p class="note">${esc(sc.note)}</p>`,
     tl: `<div class="tl">${T.timeline.map(([d, t]) => `<div><code>${esc(d)}</code>${esc(t)}</div>`).join("")}</div>`,
