@@ -30,6 +30,6 @@ A mobile-first interactive map for a TEWT at Bentonville Battlefield State Histo
 
 - Stand locations come from the Bentonville Battlefield driving-tour markers (HMDB coordinates).
 - **Unit positions are approximate**, drawn after the NC Historic Sites driving-tour maps. They are for orientation and discussion. Adjust them in `data.js` → `phases`.
-- There is no ground-level 360° view: Street View did not serve the stands on the battlefield. The plan is to add our own photos and 360° shots from a site visit.
+- The only ground-level 360° view is a Google Street View link from the road at the Harper House. Street View did not serve the other stands. The plan is to add our own photos and 360° shots from a site visit.
 - Photos load from Wikimedia Commons (each links to its author and license). If a photo is removed there, it disappears from the app instead of showing a broken image.
 - **LOS** uses bare-earth USGS 3DEP. Trees are not modeled, and most of this ground was pine forest in 1865. Treat it as the best case for observation.

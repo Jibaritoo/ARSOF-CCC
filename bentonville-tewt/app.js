@@ -218,6 +218,13 @@ function headerFor(lat, lng, kicker, name) {
   elev(lat, lng).then(z => { const e = $("#sh-el"); if (e) e.textContent = `${Math.round(z)} m / ${Math.round(z * 3.281)} ft`; }).catch(() => { const e = $("#sh-el"); if (e) e.textContent = "elev n/a"; });
 }
 
+/* ---------- street view (only for views with `sv`) ---------- */
+function svLink(v) {
+  if (!v.sv) return "";
+  const url = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${v.sv[0].toFixed(6)},${v.sv[1].toFixed(6)}&heading=${v.svHdg}&pitch=0&fov=90`;
+  return `<a class="sv-go" href="${esc(url)}" target="_blank" rel="noopener"><b>Open 360° view from the road</b><span>Google Maps Street View, facing the house</span></a>`;
+}
+
 /* ---------- photos ---------- */
 const cFile = (f, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/ /g, "_"))}${w ? "?width=" + w : ""}`;
 const cPage = f => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, "_"))}`;
@@ -358,6 +365,7 @@ function renderStop() {
   $("#sh-body").innerHTML =
     `<div class="lens" role="tablist" aria-label="Point of view"><button data-l="union" class="${!csa ? "on" : ""}">Union view</button><button data-l="csa" class="${csa ? "on" : ""}">Confederate view</button></div>` +
     `<div class="views">${views.map((w, k) => `<button data-v="${k}" class="${k === cur.view ? "on" : ""}">${esc(w.label)}<small>${w.hdg}° · ${mils(w.hdg)} mils</small></button>`).join("")}</div>` +
+    svLink(v) +
     `<div class="tabs">${[["what", csa ? "CSA SEES" : "WHAT"], ["wff", "WfF"], ["union", "UNION"], ["csa", "CONFED"], ["los", "LOS"]].map(([k, t]) => `<button data-t="${k}" class="${k === cur.tab ? "on" : ""}">${t}</button>`).join("")}</div>` +
     `<div class="pane">${panes[cur.tab]}</div>` +
     `<div class="dp"><h3>Decision point</h3><p>${esc(s.dp)}</p></div>` +

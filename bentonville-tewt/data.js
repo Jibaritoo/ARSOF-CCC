@@ -5,6 +5,7 @@
   - lat/lng: decimal degrees (WGS84). The app shows MGRS automatically (17S QV).
   - union[] / confederate[]: look directions for each lens. A view with `obs`
     moves the observer (and the LOS tool) to that point. `eye` is observer height in meters.
+    `sv` (road point) and `svHdg` add a Google Street View link to a view.
   - wff: talking points by warfighting function (c2, mm, intel, fires, sust, prot).
   - photos: Wikimedia Commons file names (shown through Special:FilePath).
   - markers: historical-marker pages (HMDB) with on-site photos and full text.
@@ -262,7 +263,7 @@ window.TW = {
       id: 2, name: "Harper House", role: "19–21 Mar · XIV Corps field hospital", phase: 2,
       lat: 35.3022, lng: -78.3222,
       union: [
-        { label: "The Harper House and yard", hdg: 30, what: "John Harper's two-story farmhouse, built about 1855, behind the Union line on the Goldsborough Road. The XIV Corps used it as its field hospital for three days. Picture wounded arriving from the east, surgeons in the house, and amputations in the yard." },
+        { label: "The Harper House and yard", hdg: 30, sv: [35.30208, -78.32262], svHdg: 70, what: "John Harper's two-story farmhouse, built about 1855, behind the Union line on the Goldsborough Road. The XIV Corps used it as its field hospital for three days. Picture wounded arriving from the east, surgeons in the house, and amputations in the yard." },
         { label: "Northeast, toward the fighting", hdg: 50, what: "The road east toward the Morris farm and the Cole plantation, about 1 and 2 km away. Couriers, ambulances and stragglers came back along it. The Michigan Engineers' works are a short walk north." },
         { label: "Southwest, the Union rear", hdg: 230, what: "The road back toward Averasboro: the trains, the XX Corps column, and the way out if the line broke." }
       ],

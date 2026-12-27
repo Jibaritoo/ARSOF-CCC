@@ -211,3 +211,5 @@ table.mx td.L{background:var(--ink);color:#fff;font:700 12px var(--cond)}table.m
 .scroll{overflow-x:auto}
 .pane code{font-size:13px;background:var(--paper2);padding:1px 4px;border-radius:2px}
 @media(max-width:899px){body.sheet #phase-cap{display:none}}
+.sv-go{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:96px;margin:4px 0 6px;padding:14px 16px;border:2px solid #000;border-radius:4px;background:#1c201b;color:#fff;text-decoration:none}
+.sv-go b{font:700 22px var(--cond)}.sv-go span{font:500 15px var(--cond);color:#c9ccbf}
