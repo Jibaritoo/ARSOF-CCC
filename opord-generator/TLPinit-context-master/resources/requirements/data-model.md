@@ -13,11 +13,11 @@ than duplicate it — see `agent-design.md` for the pipeline's data flow.
 ### UnitRelationship (enum)
 `organic` | `attached` | `detached` | `general_support` | `direct_support`
 
-*Code catch-up pending:* the running code currently has `habitual` where this shows
-`general_support`. Per FM 4-95, General Support (GS) is the formal support relationship the
-grade sheet checks; "habitual" is only a recurring pairing pattern, demoted to a descriptive
-tag. This spec shows the corrected target; the ~7-spot code fix is tracked in
-`agent-design.md` → "Known correction: General Support, not Habitual."
+*Corrected in code:* this enum once had `habitual` where it now has `general_support`. Per
+FM 4-95, General Support (GS) is the formal support relationship the grade sheet checks;
+"habitual" is only a recurring pairing pattern, carried as a descriptive tag
+(`Unit.is_habitual`). See `agent-design.md` → "Correction made: General Support, not
+Habitual."
 
 ### Unit
 

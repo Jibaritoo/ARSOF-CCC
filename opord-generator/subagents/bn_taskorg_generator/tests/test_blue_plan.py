@@ -169,3 +169,13 @@ def test_all_four_paragraphs_are_produced():
 
     assert paras == {Paragraph.MISSION, Paragraph.EXECUTION,
                      Paragraph.SUSTAINMENT, Paragraph.COMMAND_AND_SIGNAL}
+
+
+def test_the_last_companys_tasks_stop_at_the_next_paragraph():
+    pages = {1: "j. (U) Tasks to Subordinate Units.\n(U) A/9-99 IN (ME)\n1- Seize OBJ OAK\n"
+                "4. (U) Sustainment.\n(U) Class I at the company trains.\n"}
+
+    s = _by_heading(generate(pages, "A/9-99"), "Tasks to A/9-99")
+
+    assert "Seize OBJ OAK" in s.body
+    assert "Sustainment" not in s.body and "Class I" not in s.body

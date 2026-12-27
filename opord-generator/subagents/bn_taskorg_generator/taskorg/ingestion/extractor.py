@@ -69,7 +69,11 @@ def extract_bn_order(raw_text: str) -> BNOrder:
         raw_text, "Detached:", UnitRelationship.DETACHED, capture_command_relationship=True
     )
     order.direct_support_assets = _extract_attributed_block(
-        raw_text, "Direct Support:", UnitRelationship.DIRECT_SUPPORT, capture_command_relationship=True
+        raw_text,
+        "Direct Support:",
+        UnitRelationship.DIRECT_SUPPORT,
+        capture_command_relationship=True,
+        capture_habitual_flag=True,
     )
     order.general_support_assets = _extract_attributed_block(
         raw_text,

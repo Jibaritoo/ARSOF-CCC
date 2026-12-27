@@ -15,10 +15,9 @@ from typing import List, Optional
 import click
 
 from opord.agents.blue_plan import addressed_companies
-from opord.agents.threat_sketch import build_threat_plan
 from opord.graphics.coa_plan import THREAT_STUDENT_ITEMS
-from opord.graphics.coa_sketch import render_coa_sketch
-from opord.orchestrator import generate_company_opord
+from opord.package import GRAPHIC_FILES, TASK_ORG_FILES, build_package
+from opord.web import make_server
 
 # Windows consoles (cmd.exe, plain PowerShell 5.1) default to a legacy
 # codepage (e.g. cp1252), not UTF-8 -- which crashes on the checkmark/
@@ -39,7 +38,6 @@ from .doctrine.unit_templates import DEFAULT_COMPANY_TYPE, UnknownCompanyTypeErr
 from .generation.personalize import UnknownCompanyError, generate_company_task_org_for
 from .generation.pptx_generator import generate_pptx
 from .generation.text_generator import render_task_org_markdown
-from .ingestion.execution_matrix import load_enemy_phases
 from .ingestion.extractor import extract_bn_order
 from .ingestion.loader import (
     SUPPORTED_SUFFIXES,
@@ -332,54 +330,33 @@ def start(uploads_dir, outdir):
             for w in task_org.warnings:
                 click.echo(f"  {w}")
 
-    result = generate_company_opord(pages, company_name, task_org)
-
     outdir_path = Path(outdir)
-    outdir_path.mkdir(parents=True, exist_ok=True)
-    written = []
-    for name, text in (
-        ("company_opord.md", result.markdown),
-        ("company_warno.md", result.warno_markdown),
-        ("rubric_check.md", result.rubric_markdown),
-    ):
-        (outdir_path / name).write_text(text, encoding="utf-8")
-        written.append(name)
+    task_org_files = TASK_ORG_FILES
+    stale = [n for n in task_org_files if (outdir_path / n).exists()]
+    package = build_package(order_file, company_name, outdir_path, task_org)
+    result = package.result
 
-    sketch_name = "threat_coa_sketch.pptx"
-    plan = build_threat_plan(pages, load_enemy_phases(str(order_file)))
-    problems = plan.check() if plan else ["The order has no enemy course of action this tool can read."]
-    if not problems:
-        render_coa_sketch(plan, str(outdir_path / sketch_name))
-        written.append(sketch_name)
-
-    task_org_files = ("company_taskorg.md", "company_taskorg.pptx")
-    if task_org:
-        (outdir_path / task_org_files[0]).write_text(
-            render_task_org_markdown(task_org), encoding="utf-8")
-        generate_pptx(task_org, str(outdir_path / task_org_files[1]))
-        written.extend(task_org_files)
-    else:
+    if not task_org:
         click.echo("\n⚠️  The task organization is blank in this draft. You have to fill it in.")
-        stale = [n for n in task_org_files if (outdir_path / n).exists()]
         if stale:
             click.echo(f"  {', '.join(stale)} in the output folder came from an earlier run. "
                        "Do not brief from them.")
 
     click.echo(f"\nDone. Files written to {outdir_path.resolve()}")
-    for name in written:
+    for name in package.written:
         click.echo(f"  {name}")
 
-    if problems:
-        click.echo("\nNo threat COA sketch was drawn:")
-        for p in problems:
-            click.echo(f"  {p}")
-        if (outdir_path / sketch_name).exists():
-            click.echo(f"  {sketch_name} in the output folder came from an earlier run.")
+    for graphic, why in package.skipped.items():
+        click.echo(f"\nNot drawn - {graphic}: {why}")
+        if (outdir_path / GRAPHIC_FILES[graphic]).exists():
+            click.echo(f"  {GRAPHIC_FILES[graphic]} in the output folder came from an earlier run.")
+    click.echo("\nEvery graphic is a starting draft, so each still counts as one to make.")
+    for n in package.checks:
+        click.echo(f"  Check: {n}")
+    if "ENY COA SKETCH" not in package.skipped:
+        click.echo(f"  Still to add to the threat sketch: {'; '.join(THREAT_STUDENT_ITEMS)}")
     else:
-        click.echo("\nThe threat COA sketch is a starting draft, so it still counts as a graphic to make.")
-        for n in plan.notes:
-            click.echo(f"  Check: {n}")
-        click.echo(f"  Still to add: {'; '.join(THREAT_STUDENT_ITEMS)}")
+        click.echo("No threat COA sketch was drawn.")
 
     report = result.rubric
     total = len(report.present) + len(report.pending) + len(report.missing)
@@ -391,6 +368,20 @@ def start(uploads_dir, outdir):
         click.echo(f"  Missing: {b.title}")
     if report.missing_graphics:
         click.echo(f"  Graphics you still have to make: {', '.join(report.missing_graphics)}")
+
+
+@cli.command()
+@click.option("--port", default=8765, show_default=True)
+def web(port):
+    """Slice 9: open a page on this computer to upload an order and get the drafts."""
+    server = make_server(port)
+    click.echo(f"Open http://127.0.0.1:{port} in your browser. Press Ctrl+C to stop.")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
 
 
 if __name__ == "__main__":

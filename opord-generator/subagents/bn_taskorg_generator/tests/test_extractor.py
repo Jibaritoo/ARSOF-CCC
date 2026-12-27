@@ -2,7 +2,10 @@
 command relationship typing (Slice 1B), and direct/general support
 separation (Slice 1D). Nothing tested extraction directly before this."""
 
+import pytest
+
 from taskorg.ingestion.extractor import extract_bn_order
+from taskorg.models import UnitRelationship
 
 SAMPLE = """\
 1. TASK ORGANIZATION
@@ -130,3 +133,20 @@ def test_control_measures_detected():
     order = extract_bn_order(SAMPLE)
     names = {m.name for m in order.control_measures}
     assert "Objective" in names
+
+
+@pytest.mark.parametrize("verb", ["HAB", "HABITUAL"])
+def test_habitual_tag_is_captured_under_direct_support_too(verb):
+    """Slice 1D: the tag is independent of the support relationship, so a
+    habitual pairing listed under Direct Support keeps it -- and stays
+    Direct Support."""
+    order = extract_bn_order(
+        "Task Organization\n\nDirect Support:\n"
+        f"- 1st Platoon, A/9 EN: {verb} to A/1-23 IN\n"
+        "- FSO Team: DS to A/1-23 IN\n"
+    )
+    by_name = {u.name: u for u in order.direct_support_assets}
+    assert by_name["1st Platoon, A/9 EN"].is_habitual is True
+    assert by_name["1st Platoon, A/9 EN"].relationship == UnitRelationship.DIRECT_SUPPORT
+    assert by_name["FSO Team"].is_habitual is False
+    assert order.general_support_assets == []

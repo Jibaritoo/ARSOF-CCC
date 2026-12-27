@@ -17,7 +17,7 @@ detached, direct support, and general support units.
 
 *Correction note:* previously read "habitual support." Per FM 4-95, General Support (GS) is
 the formal support relationship the grade sheet checks; "habitual" is only a recurring
-pairing pattern, not a support relationship. Code fix pending — see `agent-design.md`.
+pairing pattern, not a support relationship. Corrected in code — see `agent-design.md`.
 
 **EARS-02** *(Unwanted behavior)*
 If a requested company is not among the BN order's organic units, then the system shall

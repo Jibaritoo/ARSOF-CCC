@@ -1,6 +1,6 @@
 # Slice 7 — Final Orchestrator (Agent 7)
 
-**Status:** Implemented (text; graphics assembly not built)
+**Status:** Implemented (graphics drafts in Slice 9)
 
 ## Name / Scope
 Runs every built agent in dependency order, assembles the order,
@@ -26,11 +26,10 @@ reports; it never withholds the document.
 - Commander-input sections reach the document as prompts, not silence.
 - Absent Task Organization is stated, not hidden.
 
-## Not built
-Graphics assembly. Seven graphics are required by the sheet (−10 points
-each) and none are produced yet, though the unit-symbol renderer
-(Slice 1O) and the map georeferencing transform both exist and are
-verified.
+## Graphics
+`opord/package.py` draws the seven required graphics as drafts (Slice 9).
+The rubric check still lists all seven as graphics to make, because a
+draft does not count until the student has corrected it.
 
 ## How it is run
 `python -m taskorg.cli start` (Slice 1L) runs it from the guided menu.

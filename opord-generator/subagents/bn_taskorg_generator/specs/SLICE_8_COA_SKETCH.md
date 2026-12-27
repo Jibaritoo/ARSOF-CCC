@@ -1,7 +1,7 @@
 # Slice 8 — COA Sketch (threat first)
 
 **Status:** Threat sketch drafted from the order's own text. Friendly
-sketch and the judgment step (Slice 8B) not built.
+sketch drafted in Slice 9. The judgment step (Slice 8B) is not built.
 
 ## Name / Scope
 Draws a course of action sketch on a blank page: doctrinal symbols, no
@@ -64,10 +64,16 @@ wants them; the order does not place them. They are listed for the
 student, and the sketch is therefore not counted as a completed graphic.
 
 ## Symbols still to verify
-The hostile diamond frame, strong point, retain and decisive point
-graphics are drawn from general knowledge of FM 1-02.2 and FM 3-90. They
-have NOT been checked against the manuals' figures. The sketch says so
-until the SME confirms them.
+These graphics are drawn from general knowledge. The manuals' text has been
+read for each; the figures have NOT been compared, so the sketch still
+says to check them until the SME confirms.
+
+| Graphic | Compare against | What the text settles |
+| --- | --- | --- |
+| Hostile frame | FM 1-02.2, Table 1-1, p. 2 | Nothing; the shape is figure only |
+| Strong point | FM 1-02.2, Table 5-5, p. 160 | A kind of battle position; the drawing is figure only |
+| Retain | FM 1-02.2, Table 6-1, p. 242; FM 3-90, Figure B-24, p. B-11 | Arrow direction has no significance; the symbol takes in the whole area retained (para B-55). The sketch does this |
+| Decisive point | No entry found in FM 1-02.2 | The star and "DP" are a convention, not a cited symbol. SME to rule on it |
 
 ## Acceptance Criteria
 - A plan needs exactly one main effort, a task and purpose per unit, a

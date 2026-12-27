@@ -54,7 +54,7 @@ template has three identically-named weapons squads (one per platoon)
 match.
 *Test:* `tests/test_personalization.py::test_ambiguous_squad_name_flags_all_candidates_not_a_guess`
 
-### AC-05 — Direct and general support are flagged independently [Implemented*]
+### AC-05 — Direct and general support are flagged independently [Implemented]
 **Given** a BN order with direct support assets but no general support assets for a
 company
 **When** validation runs
@@ -62,13 +62,11 @@ company
 never treated as an either/or.
 *Test:* `tests/test_attachments_and_support.py::test_missing_only_general_support_still_flags_it`
 
-*\*Correction pending:* the code currently tracks "habitual support," which is doctrinally
-wrong — per FM 4-95, **General Support (GS)** is the formal support relationship (graded on
-the SOF CCC sheet as "Direct/General Support"), while "habitual" is only a recurring pairing
-pattern, not a support relationship. When the GS fix lands (see `agent-design.md` → "Known
-correction: General Support, not Habitual"), this AC and its test rename from "habitual" to
-"general support." Written here in the corrected form so the acceptance criteria never
-endorse the error.
+*Correction made:* the code once tracked "habitual support," which is doctrinally wrong. Per
+FM 4-95, **General Support (GS)** is the formal support relationship (graded on the SOF CCC
+sheet as "Direct/General Support"), while "habitual" is only a recurring pairing pattern,
+kept as a descriptive tag. See `agent-design.md` → "Correction made: General Support, not
+Habitual."
 
 ---
 

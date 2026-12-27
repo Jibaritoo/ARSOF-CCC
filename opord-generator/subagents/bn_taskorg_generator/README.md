@@ -63,6 +63,18 @@ one piece that's a known placeholder — swap it for an LLM-based
 extraction call when you're ready, as long as it still returns a
 `BNOrder`, nothing else changes.
 
+## Test page (all drafts at once)
+
+```bash
+pip install -r requirements.txt
+python -m taskorg.cli web
+```
+
+Open http://127.0.0.1:8765, choose the battalion order, type your company
+and you get a zip: the order (Word and Markdown), WARNO, rubric check and
+the seven required graphics as editable PowerPoint drafts. Read
+`READ_FIRST.txt` in the zip first. See `specs/SLICE_9_PACKAGE.md`.
+
 ## Setup
 
 ```bash

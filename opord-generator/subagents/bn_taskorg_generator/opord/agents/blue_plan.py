@@ -112,7 +112,8 @@ def _company_tasks(pages: Dict[int, str], company_name: str):
     designation = re.escape(company_name.strip())
     pattern = rf"\(U\)\s*{designation}\b[^\n]*\n"
     boundary = r"(?:^\s*\(U\)\s*[A-Z0-9][^\n]*\(?(?:ME|SE\d|Sustaining Effort)\)?\s*$|^\s*[a-z]\.\s*\(U\)\s*[A-Z])"
-    return _capture_block(pages, pattern, boundary)
+    # The last company listed has no next heading, so the next paragraph ends it.
+    return _capture_block(pages, pattern, rf"(?:{boundary}|{_NUMBERED})")
 
 
 def addressed_companies(pages: Dict[int, str]) -> List[str]:

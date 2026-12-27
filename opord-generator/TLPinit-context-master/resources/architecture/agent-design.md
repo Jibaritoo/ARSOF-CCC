@@ -260,11 +260,11 @@ line. This is a real traceability gap, not yet fixed — worth tightening before
 pattern propagates into five more modules. Tracked here rather than silently carried
 forward.
 
-## Known correction: General Support, not Habitual (doctrinal category error)
+## Correction made: General Support, not Habitual (doctrinal category error)
 
-Task Organization currently tracks **Direct Support** and **Habitual Support** as its two
-support categories. This is doctrinally backwards and must be corrected when we return to
-the Task Org code:
+Task Organization once tracked **Direct Support** and **Habitual Support** as its two
+support categories. That was doctrinally backwards and has been corrected in the code. The
+reasoning stays here so it does not regress:
 
 - Per FM 4-95, **General Support (GS)** is a *formal doctrinal support relationship* —
   support to the supported force as a whole, positioned and prioritized by the parent HQ,
@@ -274,12 +274,10 @@ the Task Org code:
   recurring task-organization *pairing pattern* (familiarity/interoperability), which does
   not override GS or DS.
 
-So the tool modeled a non-doctrinal convenience term (Habitual) as a first-class category
-and omitted an actual doctrinal one (GS) that the grade sheet checks. Fix, when we return to
-Task Org: **track General Support as a support relationship alongside Direct Support; demote
-Habitual to a descriptive attribute** ("this pairing is habitual"), not a category of its
-own. Blast radius is ~7 spots across models/generation/extraction plus tests and one spec —
-contained and TDD-able. Decision confirmed with the instructor: go with General Support.
+The code now **tracks General Support as a support relationship alongside Direct Support, and
+carries Habitual as a descriptive attribute** (`Unit.is_habitual`, "this pairing is
+habitual"), not a category of its own. The tag is read under either heading. Decision
+confirmed with the instructor: go with General Support.
 
 ## Human-in-the-loop gates
 
